@@ -61,10 +61,10 @@ CFB = Sport(
     parse_neutral_site=True,
     parse_rankings=True,
     venue_update_hint=(
-        "Rerun scripts/generate_cfb_venues.py with --range START:END covering the game's date "
-        "(its default range stops at today, so it can't see a venue that hasn't hosted a "
-        "game yet), or add an override in scripts/data/cfb_venue_overrides.json - see the "
-        "README's college football venue data section."
+        "Regenerate the college venue table for the dates checked:\n"
+        "  uv run python scripts/generate_cfb_venues.py --range {start}:{end}\n"
+        "Review the generated diff before committing. If a venue still needs a correction, "
+        "see the README's college football venue data section for overrides."
     ),
     game_filter=ranked_only,
 )

@@ -61,7 +61,7 @@ class Sport:
     """Whether each team's `curatedRank` is read into the game, for post labels and
     `game_filter`."""
     venue_update_hint: str = ""
-    """What to do when the drift check finds a venue the sport's table doesn't know."""
+    """What to do on venue drift; may include {start} and {end} for the scan dates."""
     game_filter: Callable[[Game], str | None] | None = None
     """Decides which games the sport covers: returns why a game is left out, or None to
     keep it. Applied before any weather lookup, so a game left out costs no requests."""

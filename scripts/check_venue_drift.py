@@ -52,7 +52,8 @@ def main(argv: list[str] | None = None) -> int:
         for reason in report.drift:
             print(f"  - {reason}", file=sys.stderr)
         if sport.venue_update_hint:
-            print(f"\n{sport.venue_update_hint}", file=sys.stderr)
+            hint = sport.venue_update_hint.format(start=report.start, end=report.end)
+            print(f"\n{hint}", file=sys.stderr)
         return 1
 
     print("No venue drift detected.")
