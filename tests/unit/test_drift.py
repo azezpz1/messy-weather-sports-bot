@@ -216,7 +216,8 @@ def test_the_command_fails_and_names_the_venue_and_the_fix_when_there_is_drift(
     err = capsys.readouterr().err
     assert "1 CFB venue(s) not recognized:" in err
     assert "Brand New Stadium" in err
-    assert "generate_cfb_venues.py" in err
+    assert "uv run python scripts/generate_cfb_venues.py --range 2026-01-11:2026-01-18" in err
+    assert "Review the generated diff" in err
 
 
 @respx.mock
