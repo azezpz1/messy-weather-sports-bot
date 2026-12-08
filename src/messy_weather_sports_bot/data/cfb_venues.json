@@ -1230,6 +1230,18 @@
     },
     {
       "aliases": [],
+      "city": "East Rutherford",
+      "id": "3839",
+      "is_covered": false,
+      "latitude": 40.8135,
+      "longitude": -74.0745,
+      "name": "MetLife Stadium",
+      "precision": "stadium",
+      "source": "nfl_catalog",
+      "state": "NJ"
+    },
+    {
+      "aliases": [],
       "city": "West Point",
       "id": "3841",
       "is_covered": false,
