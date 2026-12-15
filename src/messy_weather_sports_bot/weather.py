@@ -136,7 +136,7 @@ def _periods_in_window(periods: list[dict], start: dt.datetime, end: dt.datetime
     for period in periods:
         period_start = dt.datetime.fromisoformat(period["startTime"])
         period_end = dt.datetime.fromisoformat(period["endTime"])
-        if period_start.utcoffset() is None or period_end.utcoffset() is None:
+        if period_start.tzinfo is None or period_end.tzinfo is None:
             raise ValueError("NWS forecast period timestamps must have UTC offsets")
         if period_end <= period_start:
             raise ValueError("NWS forecast period ends before or at its start")
@@ -166,8 +166,8 @@ def covers_game(
         start = dt.datetime.fromisoformat(report.starts_at)
         finish = dt.datetime.fromisoformat(report.ends_at)
         if (
-            start.utcoffset() is None
-            or finish.utcoffset() is None
+            start.tzinfo is None
+            or finish.tzinfo is None
             or not start < finish
             or start >= end
             or finish <= kickoff
