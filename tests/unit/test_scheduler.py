@@ -109,7 +109,9 @@ def test_worker_runs_both_due_sports_once_and_waits_after_restart(monkeypatch):
     for row in scheduler_store.status():
         assert row["trigger"] == "scheduled"
         assert row["last_success"] == row["finished_at"]
-        assert dt.datetime.fromisoformat(row["next_due"]) > started
+        next_due = dt.datetime.fromisoformat(row["next_due"])
+        assert next_due.tzinfo is not None
+        assert next_due > started
 
     scheduler_store.initialize(dt.datetime.now(dt.UTC))
     with pytest.raises(KeyboardInterrupt):

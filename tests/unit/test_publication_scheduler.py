@@ -172,7 +172,9 @@ def test_manual_and_due_slot_share_one_successful_game_day():
     assert heartbeat is not None and heartbeat.previous_outcome == "complete"
     publication_store.finish(heartbeat, due, "skipped")
     assert publication_store.claim(NFL, due) is None
-    assert dt.datetime.fromisoformat(schedules()["nfl"].next_due) > due
+    next_due = dt.datetime.fromisoformat(schedules()["nfl"].next_due)
+    assert next_due.tzinfo is not None
+    assert next_due > due
 
 
 @respx.mock

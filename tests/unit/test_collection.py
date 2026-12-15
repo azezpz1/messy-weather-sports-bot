@@ -120,7 +120,10 @@ def test_reruns_keep_clear_and_messy_snapshots_even_after_posting(
         times = db.execute(
             "SELECT observed_at FROM game_observations WHERE home_team = 'GB' ORDER BY id"
         ).fetchall()
-        assert dt.datetime.fromisoformat(times[0][0]) <= dt.datetime.fromisoformat(times[1][0])
+        first = dt.datetime.fromisoformat(times[0][0])
+        second = dt.datetime.fromisoformat(times[1][0])
+        assert first.tzinfo is not None and second.tzinfo is not None
+        assert first <= second
         assert db.execute(
             "SELECT outcome, is_messy FROM game_observations WHERE home_team = 'MIN'"
         ).fetchall() == [("skipped", None), ("skipped", None)]
